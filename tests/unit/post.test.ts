@@ -22,6 +22,12 @@ describe("caption", () => {
     ).toBe("Fresh today at Downtown\n\n• Bread $8.50\n• Jam $7\n\n8 to 1");
   });
 
+  it("doesn't double the at", () => {
+    const at = (market: string) => caption({ headline: "Fresh today", market, note: "" }, []);
+    expect(at("At home")).toBe("Fresh today at home");
+    expect(at("Atlanta Market")).toBe("Fresh today at Atlanta Market");
+  });
+
   it("works with nothing filled in", () => {
     expect(caption({ headline: " ", market: "", note: "" }, [])).toBe("Fresh today");
   });
