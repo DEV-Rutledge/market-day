@@ -23,7 +23,9 @@ export function availableToday(products: Product[], day: Day | null, sales: Sale
 }
 
 export function caption({ headline, market, note }: PostText, items: PostItem[]): string {
-  const title = [headline.trim() || "Fresh today", market.trim()].filter(Boolean).join(" at ");
+  // "At home" already has its "at".
+  const place = market.trim().replace(/^at\s+/i, "");
+  const title = [headline.trim() || "Fresh today", place].filter(Boolean).join(" at ");
   const list = items.map((i) => `• ${i.name} ${formatPrice(i.priceCents)}`).join("\n");
   return [title, list, note.trim()].filter(Boolean).join("\n\n");
 }
