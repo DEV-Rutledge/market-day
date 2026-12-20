@@ -1,0 +1,8 @@
+{
+  "name": "Market Day",
+  "type": "app",
+  "pitch": "Tap-to-sell tally for farmers market and craft fair booths. Works offline, no account, your data stays on your phone.",
+  "screenshot": "docs/screenshot.png",
+  "download": "market-day.zip",
+  "tags": ["farmers-market", "vendors", "offline", "sales"]
+}

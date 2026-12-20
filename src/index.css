@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Rutledge Prism, light by default. Built for outdoor light: high contrast, big targets. */
+@theme {
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: #f4f2f7;
+  --color-foreground: #232326;
+  --color-card: #ffffff;
+  --color-primary: #5b3fa8;
+  --color-primary-foreground: #ffffff;
+  --color-lavender: #c9b6ff;
+  --color-muted: #ebe8f1;
+  --color-muted-foreground: #5c5a63;
+  --color-border: #c4c2cc;
+  --color-ring: #7b5ccf;
+  --color-charcoal: #232326;
+  --color-warn: #8a1c14;
+  --color-warn-bg: #fde7e4;
+  --color-ok: #14532d;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+.prism-rule {
+  height: 3px;
+  background: linear-gradient(90deg, #7b5ccf, #9b7be0, #8fc8ff, #7fe0c3);
+}
