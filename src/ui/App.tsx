@@ -1,5 +1,9 @@
 import { ProductsScreen } from "./ProductsScreen";
 import { SellScreen } from "./SellScreen";
+import { CompareScreen } from "./CompareScreen";
+import { DayScreen } from "./DayScreen";
+import { HistoryScreen } from "./HistoryScreen";
+import { SettingsScreen } from "./SettingsScreen";
 import { href, useRoute, type Route } from "./router";
 
 const tabs: { route: Route["name"]; label: string; icon: string }[] = [
@@ -62,6 +66,14 @@ function Screen({ route }: { route: Route }) {
       return <SellScreen />;
     case "products":
       return <ProductsScreen />;
+    case "history":
+      return <HistoryScreen />;
+    case "day":
+      return <DayScreen id={route.id} />;
+    case "compare":
+      return <CompareScreen a={route.a} b={route.b} />;
+    case "settings":
+      return <SettingsScreen />;
     default:
       return <p className="text-muted-foreground">This screen is on the way.</p>;
   }
