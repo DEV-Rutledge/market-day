@@ -4,5 +4,6 @@
   "pitch": "Tap-to-sell tally for farmers market and craft fair booths. Works offline, no account, your data stays on your phone.",
   "screenshot": "docs/screenshot.png",
   "download": "market-day.zip",
+  "app_url": "https://marketday.rutledgelogic.com",
   "tags": ["farmers-market", "vendors", "offline", "sales"]
 }
