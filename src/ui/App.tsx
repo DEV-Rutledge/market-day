@@ -1,13 +1,65 @@
+import { ProductsScreen } from "./ProductsScreen";
+import { href, useRoute, type Route } from "./router";
+
+const tabs: { route: Route["name"]; label: string; icon: string }[] = [
+  { route: "sell", label: "Sell", icon: "🛒" },
+  { route: "products", label: "Products", icon: "🏷️" },
+  { route: "history", label: "History", icon: "📅" },
+  { route: "settings", label: "Settings", icon: "⚙️" },
+];
+
 export function App() {
+  const route = useRoute();
+  const activeTab =
+    route.name === "day" || route.name === "compare"
+      ? "history"
+      : route.name === "install"
+        ? "settings"
+        : route.name;
+
   return (
-    <div className="min-h-dvh">
-      <header className="bg-charcoal px-4 py-3 text-white">
-        <h1 className="text-xl font-semibold">Market Day</h1>
+    <div className="flex min-h-dvh flex-col">
+      <header className="bg-charcoal px-4 pt-[max(env(safe-area-inset-top),0.75rem)] pb-3 text-white">
+        <div className="mx-auto flex max-w-3xl items-center justify-between">
+          <h1 className="text-xl font-semibold">Market Day</h1>
+        </div>
       </header>
       <div className="prism-rule" />
-      <main className="mx-auto max-w-3xl p-4">
-        <p>Tap-to-sell tally for your booth. Coming together now.</p>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-4 pb-28">
+        <Screen route={route} />
       </main>
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 border-t border-border bg-card pb-[env(safe-area-inset-bottom)]"
+      >
+        <ul className="mx-auto grid max-w-3xl grid-cols-4">
+          {tabs.map((t) => (
+            <li key={t.route}>
+              <a
+                href={href({ name: t.route } as Route)}
+                aria-current={activeTab === t.route ? "page" : undefined}
+                className={`flex min-h-16 flex-col items-center justify-center text-base font-medium ${
+                  activeTab === t.route ? "text-primary" : "text-muted-foreground"
+                }`}
+              >
+                <span aria-hidden className="text-xl leading-none">
+                  {t.icon}
+                </span>
+                {t.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
+}
+
+function Screen({ route }: { route: Route }) {
+  switch (route.name) {
+    case "products":
+      return <ProductsScreen />;
+    default:
+      return <p className="text-muted-foreground">This screen is on the way.</p>;
+  }
 }
