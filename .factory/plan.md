@@ -37,7 +37,7 @@ tests/e2e               Playwright (phone 390, desktop 1280, offline, no third-p
 1. Merge the build PR.
 2. Vercel: Add New Project, import `DEV-Rutledge/market-day`. Framework preset: Vite. No env vars. Turn **off** Vercel Web Analytics for this project (the app promises no analytics).
 3. Vercel Domains: add `marketday.rutledgelogic.com`, then the DNS record at Hostinger (same as labs).
-4. GitHub: add the topic `rutledge-free` to the repo, then publish Release `v1.0.0` (the workflow attaches `market-day.zip`).
+4. GitHub: add the topic `rutledge-free` to the repo (About gear; on a phone use Safari's Request Desktop Website). Releases need nothing: the `release` workflow publishes `v<version>` with `market-day.zip` when main has a new package.json version.
 5. Check it appears on labs.rutledgelogic.com within an hour.
 
 ## Risks
