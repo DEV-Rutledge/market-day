@@ -1,4 +1,5 @@
 import { ProductsScreen } from "./ProductsScreen";
+import { SellScreen } from "./SellScreen";
 import { href, useRoute, type Route } from "./router";
 
 const tabs: { route: Route["name"]; label: string; icon: string }[] = [
@@ -57,6 +58,8 @@ export function App() {
 
 function Screen({ route }: { route: Route }) {
   switch (route.name) {
+    case "sell":
+      return <SellScreen />;
     case "products":
       return <ProductsScreen />;
     default:

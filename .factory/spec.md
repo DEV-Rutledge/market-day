@@ -42,7 +42,7 @@ and who track sales today with a notebook, a tally sheet or a POS they pay for e
 ### Rules
 
 - Payment toggle sits above the product grid and stays on the last choice (cash by default). A sale records the method selected at the time.
-- One tap = one sale of qty 1. Long-press (or a small +/- sheet) records more than one.
+- One tap = one sale of qty 1. A "Quantity for next tap" stepper above the grid records more than one, then resets to 1. (Built instead of long-press: easier to find and works with screen readers.)
 - Counts are optional. A product with no start count shows no "left" number and never shows SOLD OUT.
 - Selling past zero is allowed (miscounts happen), and the count shows as a negative number in warning style.
 - Undo removes the most recent sale of the open day. It can be pressed repeatedly.
