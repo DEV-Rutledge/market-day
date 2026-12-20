@@ -117,6 +117,25 @@ Vendor opens marketday.rutledgelogic.com (link, QR code on Labs, or a flyer)
 
 Card processing, accounts or sync, several devices on one booth, taxes, receipts, inventory across days, translations.
 
+## v1.1: before the market (added 2026-12-20)
+
+Ryan's call: instead of a separate Quick Market Builder app, its two missing pieces go into Market Day.
+
+**Make a post.** Pick up to 3 photos, tick what's on the table, and get a 4:5 picture plus a caption.
+Share opens the phone's share sheet; Save picture and Copy words always work as a fallback.
+
+- Sold-out products start unticked when a day is open.
+- The picture is drawn on the phone. Photos aren't uploaded or stored, and the app never posts by itself.
+- The picture shows up to 10 products, then "and N more at the table". The caption lists them all.
+
+**What to bring.** For one market, the average sold over the last 3 days there, rounded up.
+
+- A sold-out day counts as a quarter more than was brought, because the real demand is unknown. The screen says so.
+- It shows the last result for each product, including when it sold out.
+- A product with no past sales there shows a dash, never a guess.
+
+Still out of scope: posting automatically (needs accounts, a server and Meta's app review), and printed price signs (Honor Stand has them).
+
 ## Evidence
 
 Unit tests (money math, undo, counts, CSV, backup import), Playwright e2e including an offline run (sell, end day, export with the network off)

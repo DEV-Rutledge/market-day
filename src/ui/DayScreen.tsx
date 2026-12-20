@@ -128,6 +128,15 @@ export function DayScreen({ id }: { id: string }) {
         )}
       </Card>
 
+      {day.endedAt !== null && (
+        <a
+          className="flex min-h-14 items-center justify-between rounded-2xl bg-card px-4 text-lg font-semibold shadow-sm"
+          href={href({ name: "bring" })}
+        >
+          What to bring next time <span aria-hidden>→</span>
+        </a>
+      )}
+
       <div className="grid gap-3 sm:grid-cols-2">
         <Button
           variant="secondary"
