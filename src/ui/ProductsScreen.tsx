@@ -60,7 +60,11 @@ export function ProductsScreen({ afterList }: { afterList?: ReactNode }) {
 
       <Card>
         <h3 className="mb-3 text-xl font-semibold">Add a product</h3>
-        <ProductForm submitLabel="Add product" />
+        <ProductForm
+          submitLabel="Add product"
+          key={all.length}
+          defaultColor={PRODUCT_COLORS[all.length % PRODUCT_COLORS.length]!.id}
+        />
       </Card>
 
       {hidden.length > 0 && (
@@ -147,15 +151,19 @@ function ProductForm({
   submitLabel,
   onDone,
   onCancel,
+  defaultColor,
 }: {
   product?: Product;
+  defaultColor?: string;
   submitLabel: string;
   onDone?: () => void;
   onCancel?: () => void;
 }) {
   const [name, setName] = useState(product?.name ?? "");
   const [price, setPrice] = useState(product ? centsToInput(product.priceCents) : "");
-  const [color, setColor] = useState<string>(product?.color ?? PRODUCT_COLORS[0].id);
+  const [color, setColor] = useState<string>(
+    product?.color ?? defaultColor ?? PRODUCT_COLORS[0].id,
+  );
   const [errors, setErrors] = useState<{ name?: string; price?: string }>({});
   const idBase = product?.id ?? "new";
 

@@ -1,4 +1,4 @@
-/** Product tile colors. Charcoal (#232326) text on each is at least 9:1 (see tests/unit/contrast.test.ts). */
+/** Product tile colors. Charcoal (#232326) text on each is at least 8.6:1 (see tests/unit/contrast.test.ts). */
 export const PRODUCT_COLORS = [
   { id: "lavender", hex: "#c9b6ff", label: "Lavender" },
   { id: "sky", hex: "#8fc8ff", label: "Sky" },

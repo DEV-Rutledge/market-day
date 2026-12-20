@@ -4,6 +4,9 @@ import { CompareScreen } from "./CompareScreen";
 import { DayScreen } from "./DayScreen";
 import { HistoryScreen } from "./HistoryScreen";
 import { SettingsScreen } from "./SettingsScreen";
+import { InstallCard, InstallScreen } from "./Install";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "../db/db";
 import { href, useRoute, type Route } from "./router";
 
 const tabs: { route: Route["name"]; label: string; icon: string }[] = [
@@ -65,7 +68,7 @@ function Screen({ route }: { route: Route }) {
     case "sell":
       return <SellScreen />;
     case "products":
-      return <ProductsScreen />;
+      return <ProductsWithInstall />;
     case "history":
       return <HistoryScreen />;
     case "day":
@@ -73,8 +76,25 @@ function Screen({ route }: { route: Route }) {
     case "compare":
       return <CompareScreen a={route.a} b={route.b} />;
     case "settings":
-      return <SettingsScreen />;
-    default:
-      return <p className="text-muted-foreground">This screen is on the way.</p>;
+      return <SettingsScreen installCard={<InstallLink />} />;
+    case "install":
+      return <InstallScreen />;
   }
+}
+
+/** The install card appears once the vendor has added a first product, not on first load. */
+function ProductsWithInstall() {
+  const count = useLiveQuery(() => db.products.count(), []);
+  return <ProductsScreen afterList={count ? <InstallCard compact /> : null} />;
+}
+
+function InstallLink() {
+  return (
+    <a
+      href={href({ name: "install" })}
+      className="flex min-h-16 items-center justify-between rounded-2xl bg-card p-4 text-lg font-semibold shadow-sm"
+    >
+      Put Market Day on your phone <span aria-hidden>→</span>
+    </a>
+  );
 }

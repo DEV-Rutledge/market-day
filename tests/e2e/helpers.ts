@@ -19,5 +19,6 @@ export async function startDay(page: Page, market: string, counts: Record<string
 }
 
 export function sellButton(page: Page, name: string) {
-  return page.getByRole("button", { name: new RegExp(`^Sell ${name},`) });
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return page.getByRole("button", { name: new RegExp(`^Sell ${escaped},`) });
 }
