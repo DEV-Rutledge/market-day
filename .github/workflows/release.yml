@@ -1,26 +1,42 @@
 name: release
+# Publishes a GitHub Release with market-day.zip whenever main has a package.json version
+# that has no release yet. To ship a new version: bump "version" in package.json and merge.
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  zip:
+  release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - name: Zip the built app
-        run: cd dist && zip -r ../market-day.zip .
-      - name: Attach to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" market-day.zip --clobber
+      - name: Version
+        id: v
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Build and zip
+        if: steps.v.outputs.new == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+          cd dist && zip -r ../market-day.zip .
+      - name: Publish release
+        if: steps.v.outputs.new == 'true'
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" market-day.zip \
+            --target "$GITHUB_SHA" \
+            --title "Market Day ${{ steps.v.outputs.tag }}" \
+            --notes "Download market-day.zip to host Market Day yourself, or just open https://marketday.rutledgelogic.com on your phone."
