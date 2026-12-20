@@ -12,6 +12,8 @@ It works with no signal, needs no account, and keeps your sales on your phone.
 - Tap a product to record a sale. Cash, Card or Other, with Undo for a wrong tap.
 - Optional starting counts, so you see what's left and what sold out.
 - End the day for a summary: total, cash vs card, best seller, leftovers.
+- See what to bring next time, based on your last few days at that market and what sold out.
+- Make a "Fresh today" picture and caption from your product list, with your own photos, and share it to Facebook or Instagram.
 - Compare any two market days.
 - Export your sales to CSV for your books, and back everything up to a file.
 
@@ -26,7 +28,7 @@ After you've opened it once with signal, it works offline.
 
 ## Your data
 
-Nothing leaves your phone. No accounts, no server, no analytics, no cookies.
+Nothing leaves your phone unless you share or save it. Post pictures are made on your phone, and your photos are never uploaded or kept by the app. No accounts, no server, no analytics, no cookies.
 The test suite fails if the app ever makes a request to another website.
 Because your data lives only on your phone, use **Settings → Save backup** now and then.
 

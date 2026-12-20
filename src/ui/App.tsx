@@ -1,3 +1,5 @@
+import { BringScreen } from "./BringScreen";
+import { PostScreen } from "./PostScreen";
 import { ProductsScreen } from "./ProductsScreen";
 import { SellScreen } from "./SellScreen";
 import { CompareScreen } from "./CompareScreen";
@@ -23,7 +25,9 @@ export function App() {
       ? "history"
       : route.name === "install"
         ? "settings"
-        : route.name;
+        : route.name === "post" || route.name === "bring"
+          ? "sell"
+          : route.name;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -79,6 +83,10 @@ function Screen({ route }: { route: Route }) {
       return <SettingsScreen installCard={<InstallLink />} />;
     case "install":
       return <InstallScreen />;
+    case "post":
+      return <PostScreen />;
+    case "bring":
+      return <BringScreen />;
   }
 }
 

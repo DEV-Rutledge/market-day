@@ -14,7 +14,7 @@ import {
   undoLastSale,
 } from "../services/days";
 import { Button, Card, Field, inputClass, PageTitle, useConfirm } from "./components";
-import { go, href } from "./router";
+import { go, href, type Route } from "./router";
 
 const methodLabel: Record<Method, string> = { cash: "Cash", card: "Card", other: "Other" };
 
@@ -49,6 +49,17 @@ export function SellScreen() {
   return <Selling day={data.day} products={data.products} />;
 }
 
+function ReadyLink({ route, children }: { route: Route; children: string }) {
+  return (
+    <a
+      href={href(route)}
+      className="flex min-h-14 items-center justify-between rounded-2xl bg-card px-4 text-lg font-semibold shadow-sm"
+    >
+      {children} <span aria-hidden>→</span>
+    </a>
+  );
+}
+
 function StartDay({ products }: { products: Product[] }) {
   const lastMarket = useLiveQuery(() => getMeta("lastMarketName", ""), []);
   const [market, setMarket] = useState<string | null>(null);
@@ -79,6 +90,10 @@ function StartDay({ products }: { products: Product[] }) {
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
       <PageTitle>Start a market day</PageTitle>
+      <nav aria-label="Get ready" className="grid gap-3 sm:grid-cols-2">
+        <ReadyLink route={{ name: "bring" }}>What to bring</ReadyLink>
+        <ReadyLink route={{ name: "post" }}>Make a post</ReadyLink>
+      </nav>
       <Card className="space-y-3">
         <Field label="Market" hint="Optional. Helps you compare markets later.">
           <input
@@ -117,7 +132,7 @@ function StartDay({ products }: { products: Product[] }) {
               </label>
               <input
                 id={`count-${p.id}`}
-                className={`${inputClass} w-24 text-right`}
+                className={`${inputClass} max-w-24 shrink-0 text-right`}
                 inputMode="numeric"
                 placeholder="—"
                 value={counts[p.id] ?? ""}
@@ -296,6 +311,7 @@ function Selling({ day, products }: { day: Day; products: Product[] }) {
       <Button variant="secondary" big className="w-full" onClick={finish}>
         End day
       </Button>
+      <ReadyLink route={{ name: "post" }}>Make a post</ReadyLink>
 
       <p className="sr-only" aria-live="assertive">
         {announce}

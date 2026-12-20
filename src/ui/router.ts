@@ -7,7 +7,9 @@ export type Route =
   | { name: "day"; id: string }
   | { name: "compare"; a: string; b: string }
   | { name: "settings" }
-  | { name: "install" };
+  | { name: "install" }
+  | { name: "post" }
+  | { name: "bring" };
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
@@ -25,6 +27,10 @@ export function parseHash(hash: string): Route {
       return { name: "settings" };
     case "install":
       return { name: "install" };
+    case "post":
+      return { name: "post" };
+    case "bring":
+      return { name: "bring" };
     default:
       return { name: "sell" };
   }

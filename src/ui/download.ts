@@ -13,10 +13,14 @@ export async function saveText(filename: string, text: string, mime: string): Pr
       // fall through to a normal download
     }
   }
+  downloadFile(file);
+}
+
+export function downloadFile(file: File): void {
   const url = URL.createObjectURL(file);
   const a = document.createElement("a");
   a.href = url;
-  a.download = filename;
+  a.download = file.name;
   document.body.append(a);
   a.click();
   a.remove();
